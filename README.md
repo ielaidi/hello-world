@@ -8,8 +8,6 @@ Built for Arbiter Hacks V1, Theme Track: Rethinking Waste.
 
 **Why:** contamination (wrong items in the recycling bin) gets whole loads sent to landfill. Most people sort wrong because the rules are unclear at the moment they hold the item.
 
-**Live demo:** https://ielaidi.github.io/binbuddy/
-
 **Run:** open `index.html` in a browser. No build, no server, no data leaves the page.
 **Test:** `node sort.test.js`
 

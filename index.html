@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BinBuddy: which bin does it go in?</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;background:#f3f7f2;color:#17301f}
+h1{margin:0;font-size:2.2rem}p.sub{margin:.3rem 0 1.5rem;color:#46604f}
+section{background:#fff;border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 1px 4px #0001}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:2px solid #b9cfbf;border-radius:10px}
+button{font:inherit;margin-top:10px;padding:10px 18px;border:0;border-radius:10px;background:#1f7a3f;color:#fff;cursor:pointer}
+.card{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;margin-top:10px}
+.card b{display:block}.dot{min-width:14px;height:14px;border-radius:50%;margin-top:5px}
+.recycle{background:#e3efff}.recycle .dot{background:#2563eb}.compost{background:#e8f6e3}.compost .dot{background:#3d8b2f}
+.landfill{background:#eee}.landfill .dot{background:#555}.hazard{background:#ffe6e0}.hazard .dot{background:#d9381e}
+.donate{background:#f5ecff}.donate .dot{background:#8b5cf6}.unsure{background:#fff7d6}.unsure .dot{background:#d4a106}
+.score{font-size:2.4rem;font-weight:700}
+</style></head><body>
+<h1>♻️ BinBuddy</h1>
+<p class="sub">Wrong-bin items spoil whole recycling loads. Type any item and get the right bin and how to prep it, in under a second.</p>
+<section><label for="q"><b>What are you throwing away?</b></label>
+<input id="q" placeholder="e.g. greasy pizza box, AA batteries, coffee cup" autocomplete="off">
+<div id="one" aria-live="polite"></div></section>
+<section><label for="list"><b>Household waste audit</b>: paste a week of trash, one item per line</label>
+<textarea id="list" rows="6">banana peel
+plastic water bottle
+coffee cup
+old jeans
+glass jar
+chip bag
+AA batteries
+cardboard box</textarea>
+<button id="go">Audit my bin</button>
+<div id="res" aria-live="polite"></div></section>
+<p class="sub">Rules follow common US/UK curbside guidance; always check your local council list. Runs fully offline in your browser, no data leaves the page.</p>
+<script src="sort.js"></script>
+<script>
+const card = r => `<div class="card ${r.bin}"><span class="dot"></span><div><b>${esc(r.item)} → ${r.label}</b>${r.tip}</div></div>`;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+q.oninput = () => { const r = classify(q.value); one.innerHTML = r ? card(r) : ''; };
+go.onclick = () => { const a = audit(list.value);
+  res.innerHTML = `<p><span class="score">${a.score}%</span> kept out of landfill. ${a.score < 100 ? 'Swap the grey items below for reusables to raise it.' : 'Perfect sort!'}</p>` + a.rows.map(card).join(''); };
+</script></body></html>
